@@ -2,7 +2,10 @@
   "use strict";
 
   const REPO = "AaronyfDesign/palantir-studio-releases";
-  const FALLBACK_URL = `https://github.com/${REPO}/releases`;
+  const DEFAULT_TAG = "v0.1.1-beta";
+  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-macOS-arm64.dmg`;
+  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-Windows-x64-portable.zip`;
+  const DEFAULT_SHA_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/SHA256SUMS.txt`;
   const STORAGE_KEY = "palantir_site_lang";
 
   /* ------------------------------------------------------------------
@@ -23,12 +26,10 @@
         "Like a seeing-stone across distant realms, Palantír Studio links AI agents directly to Lightroom Classic, Photoshop, and Nikon NX Studio over MCP—automating edits inside your working files. All RAW processing happens locally.",
       "download.macTitle": "Download for macOS",
       "download.winTitle": "Download for Windows",
-      "download.macFallback": "Apple Silicon / Universal · View Releases",
-      "download.winFallback": "Windows 10/11 x64 · View Releases",
-      "download.comingSoon": "Coming soon · View Releases",
-      "download.allReleases": "All releases & SHA-256 checksums ↗",
-      "download.releaseLog": "Release notes & all installers ↗",
-      "download.badgeFallback": "v0.2.0-beta · Beta Release",
+      "download.macFallback": "Apple Silicon · .dmg (29.1 MB)",
+      "download.winFallback": "Windows 10/11 x64 · Palantir-Studio.exe (.zip · 48.6 MB)",
+      "download.checksums": "SHA-256 checksums ↓",
+      "download.badgeFallback": "v0.1.1-beta · Beta Release",
       "download.badgeBeta": "Beta Preview",
       "download.badgeLatest": "Latest Release",
       "hosts.lr": "Lightroom Classic · Virtual Copies",
@@ -114,7 +115,7 @@
       "faq.a5": "Desktop builds support macOS (Apple Silicon / Universal) and Windows 10/11 x64. Host integrations cover Lightroom Classic, Adobe Photoshop, and Nikon NX Studio.",
       "footer.copy": '© 2026 AaronyfDesign · Palantír Studio is proprietary commercial software (unauthorized commercial redistribution prohibited). Core bridge <code>palantir-mcp</code> is open source under Apache-2.0.',
       "footer.license": "License",
-      "footer.releases": "Releases",
+      "footer.checksums": "SHA-256",
       "lightbox.close": "Close",
     },
     zh: {
@@ -131,12 +132,10 @@
         "如帕兰提尔晶球连通远方，经由 MCP 打通 Agent 与 Lightroom Classic、Photoshop、Nikon NX Studio，联动本地修图文件自动落参。所有的原片处理都是在本地进行。",
       "download.macTitle": "下载 macOS 版",
       "download.winTitle": "下载 Windows 版",
-      "download.macFallback": "Apple Silicon / Universal · 前往 Releases 查看",
-      "download.winFallback": "Windows 10/11 x64 · 前往 Releases 查看",
-      "download.comingSoon": "即将发布 · 前往 Releases 查看",
-      "download.allReleases": "全部版本与 SHA-256 校验 ↗",
-      "download.releaseLog": "更新日志与全部安装包 ↗",
-      "download.badgeFallback": "v0.2.0-beta · 内测分发",
+      "download.macFallback": "Apple Silicon · .dmg（29.1 MB）",
+      "download.winFallback": "Windows 10/11 x64 · 含 Palantir-Studio.exe（48.6 MB）",
+      "download.checksums": "下载 SHA-256 校验文件 ↓",
+      "download.badgeFallback": "v0.1.1-beta · 内测版本",
       "download.badgeBeta": "内测预览",
       "download.badgeLatest": "最新版本",
       "hosts.lr": "Lightroom Classic · 自动写虚拟副本",
@@ -222,7 +221,7 @@
       "faq.a5": "桌面端支持 macOS（Apple Silicon / Universal）与 Windows 10/11 x64；宿主支持 Lightroom Classic、Adobe Photoshop 与 Nikon NX Studio。",
       "footer.copy": '© 2026 AaronyfDesign · Palantír Studio 为闭源商业桌面客户端（禁止未经授权的商业盈利分发），底层 <code>palantir-mcp</code> 采用 Apache-2.0 开源。',
       "footer.license": "许可协议",
-      "footer.releases": "版本下载",
+      "footer.checksums": "SHA-256 校验",
       "lightbox.close": "关闭",
     },
   };
@@ -299,7 +298,8 @@
       assets.find((a) => /\.(exe|msi)$/i.test(a.name)) ||
       assets.find((a) => /win/i.test(a.name) && /\.zip$/i.test(a.name)) ||
       null;
-    return { mac, win };
+    const sha = assets.find((a) => /sha256/i.test(a.name)) || null;
+    return { mac, win, sha };
   }
 
   async function fetchJsonSafe(url) {
@@ -345,24 +345,34 @@
 
     if (!rel) {
       if (badge) badge.textContent = t("download.badgeFallback");
+      if (btnMac) {
+        btnMac.href = DEFAULT_MAC_URL;
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-macOS-arm64.dmg");
+      }
       if (subMac) subMac.textContent = t("download.macFallback");
+      if (btnWin) {
+        btnWin.href = DEFAULT_WIN_URL;
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-Windows-x64-portable.zip");
+      }
       if (subWin) subWin.textContent = t("download.winFallback");
       if (meta) {
         meta.textContent = "";
+        const strong = document.createElement("strong");
+        strong.textContent = DEFAULT_TAG;
+        meta.appendChild(strong);
+        meta.appendChild(document.createTextNode(" · "));
         const link = document.createElement("a");
-        link.href = FALLBACK_URL;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = t("download.allReleases");
+        link.href = DEFAULT_SHA_URL;
+        link.setAttribute("download", "SHA256SUMS.txt");
+        link.textContent = t("download.checksums");
         meta.appendChild(link);
       }
       return;
     }
 
-    const tag = rel.tag_name || "v0.2.0-beta";
+    const tag = rel.tag_name || DEFAULT_TAG;
     const published = typeof rel.published_at === "string" ? rel.published_at.slice(0, 10) : "";
-    const releasePage = rel.html_url || FALLBACK_URL;
-    const { mac, win } = pickAssets(rel);
+    const { mac, win, sha } = pickAssets(rel);
 
     if (badge) {
       badge.textContent = rel.prerelease
@@ -373,22 +383,26 @@
     if (btnMac && subMac) {
       if (mac && mac.browser_download_url) {
         btnMac.href = mac.browser_download_url;
+        btnMac.setAttribute("download", mac.name);
         const sizeText = formatBytes(mac.size);
         subMac.textContent = sizeText ? `${mac.name} · ${sizeText}` : mac.name;
       } else {
-        btnMac.href = releasePage;
-        subMac.textContent = t("download.comingSoon");
+        btnMac.href = DEFAULT_MAC_URL;
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-macOS-arm64.dmg");
+        subMac.textContent = t("download.macFallback");
       }
     }
 
     if (btnWin && subWin) {
       if (win && win.browser_download_url) {
         btnWin.href = win.browser_download_url;
+        btnWin.setAttribute("download", win.name);
         const sizeText = formatBytes(win.size);
         subWin.textContent = sizeText ? `${win.name} · ${sizeText}` : win.name;
       } else {
-        btnWin.href = releasePage;
-        subWin.textContent = t("download.comingSoon");
+        btnWin.href = DEFAULT_WIN_URL;
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-Windows-x64-portable.zip");
+        subWin.textContent = t("download.winFallback");
       }
     }
 
@@ -402,10 +416,9 @@
       meta.appendChild(strong);
       meta.appendChild(document.createTextNode(" · "));
       const link = document.createElement("a");
-      link.href = releasePage;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = t("download.releaseLog");
+      link.href = (sha && sha.browser_download_url) || DEFAULT_SHA_URL;
+      link.setAttribute("download", (sha && sha.name) || "SHA256SUMS.txt");
+      link.textContent = t("download.checksums");
       meta.appendChild(link);
     }
   }
