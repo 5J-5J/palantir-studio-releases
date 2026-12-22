@@ -1,0 +1,23 @@
+Palantír Studio Proprietary License (All Rights Reserved)
+
+Copyright (c) 2026 AaronyfDesign. All rights reserved.
+
+1. Grant of License
+   You are granted a non-exclusive, non-transferable, revocable license to download and use
+   the official binary installers of Palantír Studio for personal or authorized commercial
+   photography workflows.
+
+2. Restrictions
+   Without prior written permission from the copyright holder, you may NOT:
+   - Redistribute, repackage, resell, rent, lease, or sublicense Palantír Studio binaries
+     for commercial profit;
+   - Rebrand or distribute modified builds of Palantír Studio as a competing product.
+
+3. Open-Source Components
+   The underlying local host bridge, non-destructive execution layer, and client-side
+   sanitization gate (`palantir-mcp`) are licensed separately under the Apache License 2.0:
+   https://github.com/AaronyfDesign/palantir-mcp
+
+4. Disclaimer
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+   Always test beta builds on disposable photo copies before applying to production archives.
