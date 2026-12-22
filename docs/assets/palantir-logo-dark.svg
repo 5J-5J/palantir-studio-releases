@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none" role="img" aria-label="Palantír Logo (Dark)">
+  <title>Palantír — Darkroom Crystal Orb Icon</title>
+  <!-- macOS-style squircle darkroom tile -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#141518"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="106.5" stroke="#EAE7E0" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- Subtle inner prism shadow facet (clipped to orb) -->
+  <defs>
+    <clipPath id="orb-clip-dark">
+      <circle cx="256" cy="228" r="118"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#orb-clip-dark)">
+    <!-- Lower-right quiet tonal plane split by the S-curve prism axis -->
+    <path d="M 120 326 C 186 318, 214 272, 256 228 C 298 184, 326 138, 392 130 L 392 366 L 120 366 Z" fill="#EAE7E0" fill-opacity="0.08"/>
+    <!-- Tone curve / optical prism refraction axis -->
+    <path d="M 132 320 C 190 314, 216 270, 256 228 C 296 186, 322 142, 380 136" stroke="#EAE7E0" stroke-width="22" stroke-linecap="round"/>
+    <!-- Restrained optical refraction beam accent -->
+    <path d="M 256 228 L 364 294" stroke="#D49A52" stroke-width="14" stroke-linecap="round" stroke-opacity="0.92"/>
+  </g>
+
+  <!-- Crystal orb outer ring -->
+  <circle cx="256" cy="228" r="126" stroke="#EAE7E0" stroke-width="24"/>
+
+  <!-- Focal prism diamond at orb center -->
+  <path d="M 256 196 L 288 228 L 256 260 L 224 228 Z" fill="#D49A52"/>
+  <circle cx="256" cy="228" r="9" fill="#141518"/>
+
+  <!-- Minimal geometric pedestal arc with clean negative space -->
+  <path d="M 172 396 C 204 414, 308 414, 340 396" stroke="#EAE7E0" stroke-width="24" stroke-linecap="round"/>
+  <path d="M 214 432 L 298 432" stroke="#D49A52" stroke-width="14" stroke-linecap="round"/>
+</svg>

@@ -1,176 +1,408 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palantír Studio — 本地隐私优先的 AI 摄影暗房</title>
-  <meta name="description" content="Palantír Studio 是面向摄影师的跨软件智能暗房桌面端，无缝衔接 Lightroom Classic、Adobe Photoshop 与 Nikon NX Studio，所有的原片处理都是在本地进行。" />
+  <title>Palantír Studio — Connect Your Agent to Your Darkroom</title>
+  <meta name="description" content="Palantír Studio bridges AI agents with Lightroom Classic, Adobe Photoshop, and Nikon NX Studio over MCP for non-destructive automated photo editing. All RAW processing happens locally." />
+  <meta name="theme-color" content="#0e0f12" />
+
+  <!-- Open Graph / Twitter Card (zero external dependencies) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:site_name" content="Palantír Studio" />
+  <meta property="og:title" content="Palantír Studio — Connect Your Agent to Your Darkroom" />
+  <meta property="og:description" content="Bridge AI agents with Lightroom Classic, Photoshop, and Nikon NX Studio over MCP. Non-destructive automation inside your working files. All RAW processing happens locally." />
+  <meta property="og:image" content="assets/studio-split-preview.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Palantír Studio — Connect Your Agent to Your Darkroom" />
+  <meta name="twitter:description" content="MCP-powered darkroom linking AI agents directly to Lightroom Classic, Photoshop, and Nikon NX Studio. All RAW processing happens locally." />
+  <meta name="twitter:image" content="assets/studio-split-preview.webp" />
+
+  <!-- Inline SVG Favicon derived from official Palantír Prism Crystal Orb -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none'%3E%3Crect x='16' y='16' width='480' height='480' rx='108' fill='%23141518'/%3E%3Cpath d='M272 222L368 122L382 238Z' fill='%23D49A52' fill-opacity='0.82'/%3E%3Ccircle cx='256' cy='222' r='126' stroke='%23EAE7E0' stroke-width='26'/%3E%3Cpath d='M256 178L296 222L256 266L216 222Z' fill='%23141518' stroke='%23EAE7E0' stroke-width='18'/%3E%3Cpath d='M256 198L278 222L256 246L234 222Z' fill='%23D49A52'/%3E%3Cpath d='M176 382L336 382L358 430L154 430Z' fill='%23EAE7E0'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="ambient-prism" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="orb-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <defs>
-              <radialGradient id="orbGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#f6d299" />
-                <stop offset="45%" stop-color="#d49246" />
-                <stop offset="100%" stop-color="#1e2433" />
-              </radialGradient>
-            </defs>
-            <circle cx="14" cy="14" r="12" fill="url(#orbGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
-            <circle cx="10.5" cy="10" r="2.8" fill="rgba(255,255,255,0.55)" />
-          </svg>
-        </span>
+      <a href="#" class="brand" aria-label="Palantír Studio Home">
+        <img class="brand-mark" src="assets/palantir-prism-dark.svg" alt="" width="26" height="26" />
         <span class="brand-name">Palantír Studio</span>
       </a>
-      <nav class="nav-links">
-        <a href="#features">核心特性</a>
-        <a href="#privacy">隐私架构</a>
-        <a href="#install">安装说明</a>
-        <a href="https://github.com/AaronyfDesign/palantir-mcp" target="_blank" rel="noopener">开源底座 MCP</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#studio-demo" data-i18n="nav.recipes">AI Recipes</a>
+        <a href="#gallery" data-i18n="nav.workbench">Workbench</a>
+        <a href="#features" data-i18n="nav.capabilities">MCP Bridge</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#install" data-i18n="nav.install">Setup</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a class="nav-external" href="https://github.com/AaronyfDesign/palantir-mcp" target="_blank" rel="noopener">palantir-mcp ↗</a>
       </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a href="#download" class="header-cta" data-i18n="nav.download">Download</a>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero">
       <div class="container hero-inner">
-        <div class="badge" id="release-badge">v0.2.0-beta · 内测分发</div>
-        <h1>面向摄影师的<br /><span class="accent">本地隐私优先</span> AI 智能暗房</h1>
-        <p class="hero-sub">
-          所有的原片处理都是在本地进行。无缝衔接 <strong>Lightroom Classic</strong>、<strong>Adobe Photoshop</strong> 与 <strong>Nikon NX Studio</strong>，通过虚拟副本与非破坏性调整图层安全落参，把繁琐滑块变成直觉化暗房对话与「✦ 智能配方」。
+        <div class="hero-mark" aria-hidden="true">
+          <img src="assets/palantir-prism-dark.svg" alt="" width="56" height="56" />
+        </div>
+        <div class="release-pill" id="release-badge">v0.2.0-beta · Beta Release</div>
+        <h1 class="hero-title" data-i18n-html="hero.title">Connect your agent<br /><span class="title-accent">to your darkroom.</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">
+          Like a seeing-stone across distant realms, Palantír Studio links AI agents directly to Lightroom Classic, Photoshop, and Nikon NX Studio over MCP—automating edits inside your working files. All RAW processing happens locally.
         </p>
 
         <div class="download-group" id="download">
           <a id="btn-macos" class="btn btn-primary" href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener">
-            <span class="btn-title">下载 macOS 版</span>
-            <span class="btn-sub" id="sub-macos">Apple Silicon / Universal (.dmg)</span>
+            <span class="btn-row">
+              <svg class="os-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M13.6 10.6c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6 1.2 0 1.6.6 2.6.6 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3zM11.6 4.7c.6-.7 1-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.5.9.1 1.8-.4 2.4-1.1z"/>
+              </svg>
+              <span class="btn-title" data-i18n="download.macTitle">Download for macOS</span>
+            </span>
+            <span class="btn-sub" id="sub-macos">Apple Silicon / Universal · View Releases</span>
           </a>
           <a id="btn-windows" class="btn btn-secondary" href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener">
-            <span class="btn-title">下载 Windows 版</span>
-            <span class="btn-sub" id="sub-windows">Windows 10/11 x64 (.exe / .zip)</span>
+            <span class="btn-row">
+              <svg class="os-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M2.5 3.8l6.8-.9v6.6H2.5V3.8zm7.7-1l7.3-1v7.7h-7.3V2.8zM2.5 10.4h6.8v6.7l-6.8-.9v-5.8zm7.7 0h7.3v7.7l-7.3-1v-6.7z"/>
+              </svg>
+              <span class="btn-title" data-i18n="download.winTitle">Download for Windows</span>
+            </span>
+            <span class="btn-sub" id="sub-windows">Windows 10/11 x64 · View Releases</span>
           </a>
         </div>
 
         <p class="release-meta" id="release-meta">
-          查看全部历史版本与校验信息：<a href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener">GitHub Releases ↗</a>
+          <a href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener" data-i18n="download.allReleases">All releases &amp; SHA-256 checksums ↗</a>
         </p>
 
-        <div class="host-pills">
-          <span class="pill pill-lr">Lightroom Classic · 虚拟副本隔离</span>
-          <span class="pill pill-ps">Adobe Photoshop · 非破坏性图层</span>
-          <span class="pill pill-nx">Nikon NX Studio · .nksc 备份读写</span>
+        <ul class="host-strip" aria-label="Supported host apps">
+          <li><span class="dot dot-lr" aria-hidden="true"></span><span data-i18n="hosts.lr">Lightroom Classic · Virtual Copies</span></li>
+          <li><span class="dot dot-ps" aria-hidden="true"></span><span data-i18n="hosts.ps">Adobe Photoshop · Adjustment Layers</span></li>
+          <li><span class="dot dot-nx" aria-hidden="true"></span><span data-i18n="hosts.nx">Nikon NX Studio · .nksc Backups</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE REAL-RAW DARKROOM COMPARE -->
+    <section id="studio-demo" class="section section-demo">
+      <div class="container container-wide">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="demo.eyebrow">AI RECIPES</p>
+          <h2 data-i18n="demo.heading">Say the look. Watch your app apply it.</h2>
+          <p data-i18n="demo.sub">No manual slider transcription. Real RAW renders of the same frame—drag to compare.</p>
+        </div>
+
+        <div class="workbench-shell" aria-label="Palantír Studio real RAW render comparison">
+          <div class="workbench-topbar">
+            <div class="wb-left">
+              <img src="assets/palantir-logo-dark.svg" alt="" width="20" height="20" />
+              <span class="wb-title">PALANTÍR</span>
+              <span class="wb-sep" aria-hidden="true">/</span>
+              <span class="wb-file" id="demo-filename">AYF_5469.NEF</span>
+              <span class="wb-vc-tag" id="demo-vc-tag">RAW Render · Warm Film</span>
+            </div>
+            <span class="wb-raw-badge" data-i18n="demo.realBadge">Real RAW renders · Zero CSS filters</span>
+          </div>
+
+          <div class="workbench-body">
+            <!-- Left: Real pixel-aligned Before / After curtain stage -->
+            <div class="stage-pane">
+              <div class="compare-stage" id="compare-stage" style="--split: 50%;">
+                <img id="img-before" class="stage-img stage-before" src="assets/soho-raw.jpg" alt="Original RAW baseline render" draggable="false" width="1440" height="960" />
+                <div class="stage-after-clip" id="stage-after-clip">
+                  <img id="img-after" class="stage-img stage-after" src="assets/soho-film.jpg" alt="Graded RAW render" draggable="false" width="1440" height="960" />
+                </div>
+
+                <span class="stage-pill stage-pill-before" data-i18n="demo.beforeLabel">RAW Baseline</span>
+                <span class="stage-pill stage-pill-after" id="stage-after-label">✦ Warm Film</span>
+
+                <div class="curtain-divider" id="curtain-divider" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+                  <span class="curtain-line" aria-hidden="true"></span>
+                  <span class="curtain-handle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M5.5 4.5L2.5 8L5.5 11.5M10.5 4.5L13.5 8L10.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stage-footer">
+                <span class="exif-line" data-i18n="demo.exif">Nikon Z · 85mm · 14-bit NEF · Real RAW Output</span>
+                <span class="stage-hint" data-i18n="demo.hint">Drag divider to compare</span>
+              </div>
+            </div>
+
+            <!-- Right: AI Recipes + real pixel RGB histogram + read-only telemetry -->
+            <aside class="inspector-pane" aria-label="AI Recipes and RGB histogram">
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span class="inspector-label" data-i18n="demo.recipesLabel">✦ AI Recipes</span>
+                  <span class="inspector-note" data-i18n="demo.recipesNote">Switch real RAW renders</span>
+                </div>
+                <div class="recipe-chips" role="group" aria-label="Select AI Recipe">
+                  <button type="button" class="recipe-chip is-active" data-recipe="film" data-i18n="recipe.film">Warm Film</button>
+                  <button type="button" class="recipe-chip" data-recipe="japanese" data-i18n="recipe.japanese">Airy Daylight</button>
+                  <button type="button" class="recipe-chip" data-recipe="crisp" data-i18n="recipe.crisp">Crisp Blue</button>
+                  <button type="button" class="recipe-chip" data-recipe="matte" data-i18n="recipe.matte">Matte Slate</button>
+                </div>
+                <p class="recipe-brief" id="recipe-brief">Warm amber daylight across facades, restrained sky roll-off, clean shadow structure.</p>
+              </div>
+
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span class="inspector-label" data-i18n="demo.histLabel">RGB Histogram</span>
+                  <span class="inspector-note" data-i18n="demo.histNote">Computed from active frame</span>
+                </div>
+                <div class="histogram-box" aria-hidden="true">
+                  <svg id="demo-histogram" viewBox="0 0 280 78" preserveAspectRatio="none">
+                    <path id="hist-r" class="hist-r" d=""></path>
+                    <path id="hist-g" class="hist-g" d=""></path>
+                    <path id="hist-b" class="hist-b" d=""></path>
+                  </svg>
+                  <div class="hist-axis">
+                    <span data-i18n="demo.axisBlacks">Blacks</span>
+                    <span data-i18n="demo.axisMids">Midtones</span>
+                    <span data-i18n="demo.axisHighs">Highlights</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span class="inspector-label" data-i18n="demo.paramsLabel">Parameter Delta</span>
+                  <span class="inspector-note" data-i18n="demo.paramsNote">Read-only · Non-destructive</span>
+                </div>
+                <div class="param-list" id="param-list"></div>
+              </div>
+
+              <div class="sync-status">
+                <span class="sync-dot" aria-hidden="true"></span>
+                <span id="demo-sync-text">Synced via MCP to Virtual Copy (Warm Film) · Original untouched</span>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section">
-      <div class="container">
+    <!-- REAL SCREENSHOT GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container container-wide">
         <div class="section-head">
-          <h2>为真实摄影工作流而设计</h2>
-          <p>不做破坏原图的一键磨皮，而是把专业色彩科学与非破坏性宿主能力装进克制顺手的独立暗房。</p>
+          <p class="eyebrow" data-i18n="gallery.eyebrow">CONNECTED WORKBENCH</p>
+          <h2 data-i18n="gallery.heading">Review side by side. Apply in one click.</h2>
+          <p data-i18n="gallery.sub">Live histogram, split curtain, and natural-language grading—wired directly to your host app.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon">✦</div>
-            <h3>智能配方（AI Recipes）</h3>
-            <p>不同于固定数值的传统 LUT 或静态预设，智能配方根据每张照片的实际直方图与光影动态适配，支持浓度调节、自定义保存与 <code>.palantir-recipe.json</code> 分享导入。</p>
+        <div class="gallery-bento">
+          <figure class="shot-card shot-wide">
+            <button type="button" class="shot-trigger" data-shot="assets/studio-split-preview.webp" data-caption-key="gallery.shot1Caption">
+              <img src="assets/studio-split-preview.webp" alt="Palantír Studio live split curtain, RGB histogram, and Lightroom virtual copy sync" decoding="async" width="1800" height="1125" />
+            </button>
+            <figcaption>
+              <strong data-i18n="gallery.shot1Title">Split Curtain &amp; AI Recipes</strong>
+              <span data-i18n="gallery.shot1Desc">Compare RAW baseline against the virtual copy and write straight to Lightroom Classic.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-shot="assets/studio-workbench.webp" data-caption-key="gallery.shot2Caption">
+              <img src="assets/studio-workbench.webp" alt="Palantír Studio three-column darkroom workbench with read-only parameter panel and chat" decoding="async" width="1600" height="1000" />
+            </button>
+            <figcaption>
+              <strong data-i18n="gallery.shot2Title">Direct Host Execution</strong>
+              <span data-i18n="gallery.shot2Desc">Describe tone and mood in plain language—every slider and curve change stays transparent.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-shot="assets/studio-dual-compare.webp" data-caption-key="gallery.shot3Caption">
+              <img src="assets/studio-dual-compare.webp" alt="Palantír Studio side-by-side before and after comparison" decoding="async" width="1600" height="1000" />
+            </button>
+            <figcaption>
+              <strong data-i18n="gallery.shot3Title">Side-by-Side Comparison</strong>
+              <span data-i18n="gallery.shot3Desc">Toggle single, curtain, split, or version comparison with linked zoom and pan.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="features.eyebrow">MCP AUTOMATION</p>
+          <h2 data-i18n="features.heading">Agents that edit, not just advise.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9l7.4-3.8M8.3 13.1l7.4 3.8"/></svg>
+            </span>
+            <h3 data-i18n="feat.1.title">Cross-App MCP Control</h3>
+            <p data-i18n="feat.1.desc">Links Lightroom Classic, Photoshop, and Nikon NX Studio so agents drive sliders, curves, and layers directly.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon">◈</div>
-            <h3>三宿主无损协同</h3>
-            <p>Lightroom 强制隔离于工作虚拟副本、Photoshop 强制走非破坏性调整图层与智能对象、NX Studio 写前自动生成 <code>.palantir.bak</code>，确保主片零污染。</p>
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+            </span>
+            <h3 data-i18n="feat.2.title">AI Recipes</h3>
+            <p data-i18n-html="feat.2.desc">Adapts to each photo's histogram and lighting instead of static LUTs. Scale intensity or share via <code>.palantir-recipe.json</code>.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon">◐</div>
-            <h3>专业暗房多视图对比</h3>
-            <p>提供单图瞬切原图、拖动拉帘、前后并排、双图版本对比、实时 RGB 直方图、4 通道色调曲线与一键历史回退，审阅确认后再落参。</p>
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="11" height="11" rx="2"/><rect x="9" y="9" width="11" height="11" rx="2"/></svg>
+            </span>
+            <h3 data-i18n="feat.3.title">Non-Destructive Writes</h3>
+            <p data-i18n-html="feat.3.desc">Virtual copies in Lightroom, adjustment layers in Photoshop, and automatic <code>.palantir.bak</code> backups in NX Studio.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon">◎</div>
-            <h3>确定性定量视觉诊断</h3>
-            <p>内置直方图与 Oklab 感知连续性诊断、本地像素/区域取样与传感器污点检测，防单通道高光熔断与暗部发脏，拒绝凭空盲猜参数。</p>
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 19c4-1 6-5 9-7s5-6 9-7"/><circle cx="12" cy="12" r="2.2"/></svg>
+            </span>
+            <h3 data-i18n="feat.4.title">Quantitative Vision</h3>
+            <p data-i18n="feat.4.desc">Reads luminance percentiles and Oklab tonal continuity to prevent clipped highlights and muddy shadows.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon">⛨</div>
-            <h3>严格本地安全边界</h3>
-            <p>仅绑定本机回环端口，无公网入站监听；写入强制校验授权目录、单次 30 秒令牌、幂等请求号与写后回读，任何状态异常自动 fail-closed 阻断。</p>
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/></svg>
+            </span>
+            <h3 data-i18n="feat.5.title">Loopback Safety Gate</h3>
+            <p data-i18n-html="feat.5.desc">Binds strictly to <code>127.0.0.1</code> with folder allowlists, 30-second single-use tokens, and read-back verification.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon">⌘</div>
-            <h3>开源底座 + 极客通道</h3>
-            <p>底层连接与预脱敏模块 <code>palantir-mcp</code> 采用 Apache-2.0 协议开源，开发者可直接接入 <strong>Claude Desktop</strong>、<strong>Cursor</strong>、<strong>Codex</strong> 等标准 MCP 客户端。</p>
+          <article class="feature-tile">
+            <span class="tile-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6.5l-3 11"/></svg>
+            </span>
+            <h3 data-i18n="feat.6.title">Open-Source MCP Core</h3>
+            <p data-i18n-html="feat.6.desc">Built on Apache-2.0 <code>palantir-mcp</code>. Connects standalone to Claude Desktop, Cursor, and Codex.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="privacy" class="section section-alt">
+    <!-- PRIVACY TIERS -->
+    <section id="privacy" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>分层透明的隐私架构</h2>
-          <p>所有的原片处理都是在本地进行；你可以按场景自由选择隐私档位，底层脱敏代码完全开源可审计。</p>
+        <div class="section-head section-head-privacy">
+          <p class="eyebrow" data-i18n="privacy.eyebrow">LOCAL-FIRST PRIVACY</p>
+          <h2 data-i18n="privacy.heading">Connected, within clear boundaries.</h2>
+          <p class="privacy-sub" data-i18n="privacy.sub">All RAW processing happens locally. Choose your outbound tier per workflow—our sanitization code is open source.</p>
         </div>
 
         <div class="tier-grid">
-          <div class="tier-card">
+          <article class="tier-card">
             <span class="tier-tag">Tier 0</span>
-            <h3>纯本地离线模式</h3>
-            <p>零业务数据出站。完整使用本地插件桥接、直方图与参数只读检视、工作虚拟副本与历史回退。</p>
-          </div>
-          <div class="tier-card">
+            <h3 data-i18n="tier.0.title">Fully Offline</h3>
+            <p data-i18n="tier.0.desc">Zero outbound traffic. Use local host bridges, histogram inspection, virtual copies, and instant rollback.</p>
+          </article>
+
+          <article class="tier-card">
             <span class="tier-tag">Tier 1</span>
-            <h3>零像素数值优化</h3>
-            <p>仅发送直方图分布、亮度分位数与白名单基础拍摄参数，不上传任何图像像素即可获得影调与曝光建议。</p>
-          </div>
-          <div class="tier-card tier-highlight">
+            <h3 data-i18n="tier.1.title">Stats Only, Zero Pixels</h3>
+            <p data-i18n="tier.1.desc">Sends only histogram percentiles and allowlisted exposure metadata—no image pixels leave your machine.</p>
+          </article>
+
+          <article class="tier-card tier-highlight">
             <span class="tier-tag">Tier 2</span>
-            <h3>脱敏预览完整视觉修图</h3>
-            <p>经开源本地预脱敏闸门重编码为 ≤1536px / ≤800KB sRGB 小图，剥离全部 GPS、序列号与原始路径，解锁完整审美与局部蒙版规划。</p>
-          </div>
+            <h3 data-i18n="tier.2.title">Sanitized Preview</h3>
+            <p data-i18n="tier.2.desc">Re-encoded locally to ≤1536px / ≤800KB sRGB with GPS, camera serials, and file paths stripped.</p>
+          </article>
         </div>
 
-        <div class="audit-banner">
-          <span>底层执行与脱敏代码开源可审计：</span>
+        <div class="audit-strip">
+          <span data-i18n="privacy.auditLabel">Inspect the open-source bridge and sanitization layer</span>
           <a href="https://github.com/AaronyfDesign/palantir-mcp" target="_blank" rel="noopener">github.com/AaronyfDesign/palantir-mcp ↗</a>
         </div>
       </div>
     </section>
 
-    <section id="install" class="section">
+    <!-- INSTALL STEPS -->
+    <section id="install" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>内测版安装与上手</h2>
-          <p>内测阶段建议先在可丢弃的测试照片副本上体验完整工作流。</p>
+          <p class="eyebrow" data-i18n="install.eyebrow">GET STARTED</p>
+          <h2 data-i18n="install.heading">Up and running in three steps.</h2>
+          <p data-i18n="install.sub">During beta, try the full workflow on a disposable test copy first.</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
-            <h3>下载并安装桌面端</h3>
-            <p>macOS 打开 <code>.dmg</code> 拖入「应用程序」（未公证内测包首次运行可右键点击「打开」）；Windows 运行安装包或解压便携包启动。</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>关联本地修图软件插件</h3>
-            <p>打开 Palantír Studio 后，在设置面板一键关联 Lightroom Classic 插件（<code>LRDevelopAgent.lrplugin</code>）或 Photoshop UXP 插件，并重启对应宿主。</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>选择照片，开始暗房对话</h3>
-            <p>在宿主中选中测试照片，点击 Studio 上方的「✦ 智能配方」或直接输入自然语言修图意图，拉帘对比确认后一键写入虚拟副本或调整图层。</p>
-          </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="install.s1.title">Install the desktop app</h3>
+            <p data-i18n-html="install.s1.desc">On macOS, drag the app from the <code>.dmg</code> into Applications. On Windows, run the installer or extract the portable archive.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="install.s2.title">Link your host plugin</h3>
+            <p data-i18n-html="install.s2.desc">Open Settings to install the Lightroom Classic plugin <span class="nowrap-group">(<code>LRDevelopAgent.lrplugin</code>)</span> or Photoshop UXP plugin, then restart your host app.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="install.s3.title">Select a photo and grade</h3>
+            <p data-i18n="install.s3.desc">Pick a photo in your host app, choose an AI Recipe or describe the look, and confirm to write straight to a virtual copy or adjustment layer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="section">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 data-i18n="faq.heading">Key details before you start.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">Are my original RAW files uploaded to the cloud?</summary>
+            <p data-i18n="faq.a1">No. All RAW processing happens locally. Tier 0 is completely offline; Tier 1 sends only histogram statistics; Tier 2 sends a locally re-encoded ≤1536px sRGB preview stripped of GPS, camera serial numbers, and file paths.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Will Palantír Studio overwrite my original photos?</summary>
+            <p data-i18n-html="faq.a2">No. Lightroom Classic writes strictly to working virtual copies, Photoshop creates non-destructive adjustment layers, and Nikon NX Studio saves a <code>.palantir.bak</code> backup before every edit.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">How do I open the beta on macOS if Gatekeeper warns about an unverified developer?</summary>
+            <p data-i18n="faq.a3">Beta builds are not yet Apple-notarized. Right-click Palantír Studio in Applications and choose Open, or click Open Anyway under System Settings → Privacy &amp; Security.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">How is Palantír Studio different from open-source palantir-mcp?</summary>
+            <p data-i18n-html="faq.a4"><code>palantir-mcp</code> (Apache-2.0) is the open-source local bridge and sanitization layer you can connect to Claude Desktop, Cursor, or Codex. Palantír Studio is the commercial desktop darkroom built for photographers with split review, live histograms, and AI Recipes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">Which operating systems and photo apps are supported?</summary>
+            <p data-i18n="faq.a5">Desktop builds support macOS (Apple Silicon / Universal) and Windows 10/11 x64. Host integrations cover Lightroom Classic, Adobe Photoshop, and Nikon NX Studio.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -178,14 +410,27 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2026 AaronyfDesign · Palantír Studio 为闭源商业桌面客户端（禁止未经授权的商业盈利分发），底层 <code>palantir-mcp</code> 采用 Apache-2.0 开源。</p>
+      <div class="footer-brand">
+        <img src="assets/palantir-prism-dark.svg" alt="" width="22" height="22" />
+        <p data-i18n-html="footer.copy">© 2026 AaronyfDesign · Palantír Studio is proprietary commercial software (unauthorized commercial redistribution prohibited). Core bridge <code>palantir-mcp</code> is open source under Apache-2.0.</p>
+      </div>
       <div class="footer-links">
-        <a href="https://github.com/AaronyfDesign/palantir-studio-releases/blob/main/LICENSE-PROPRIETARY" target="_blank" rel="noopener">许可协议</a>
-        <a href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="https://github.com/AaronyfDesign/palantir-studio-releases/blob/main/LICENSE-PROPRIETARY" target="_blank" rel="noopener" data-i18n="footer.license">License</a>
+        <a href="https://github.com/AaronyfDesign/palantir-studio-releases/releases" target="_blank" rel="noopener" data-i18n="footer.releases">Releases</a>
         <a href="https://github.com/AaronyfDesign/palantir-mcp" target="_blank" rel="noopener">palantir-mcp</a>
       </div>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="shot-lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" data-i18n="lightbox.close" aria-label="Close preview">Close</button>
+      </div>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
