@@ -2,9 +2,9 @@
   "use strict";
 
   const REPO = "AaronyfDesign/palantir-studio-releases";
-  const DEFAULT_TAG = "v0.1.1-beta";
+  const DEFAULT_TAG = "v0.1.0";
   const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-macOS-arm64.dmg`;
-  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-Windows-x64-portable.zip`;
+  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.0-Windows-x64-portable.zip`;
   const DEFAULT_SHA_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/SHA256SUMS.txt`;
   const STORAGE_KEY = "palantir_site_lang";
 
@@ -27,9 +27,9 @@
       "download.macTitle": "Download for macOS",
       "download.winTitle": "Download for Windows",
       "download.macFallback": "Apple Silicon · .dmg (29.1 MB)",
-      "download.winFallback": "Windows 10/11 x64 · Palantir-Studio.exe (.zip · 48.6 MB)",
+      "download.winFallback": "Windows 10/11 x64 · Start-PalantirStudio.cmd (.zip · 43.4 MB)",
       "download.checksums": "SHA-256 checksums ↓",
-      "download.badgeFallback": "v0.1.1-beta · Public Beta",
+      "download.badgeFallback": "v0.1.0 · Public Beta",
       "download.badgeBeta": "Public Beta",
       "download.badgeLatest": "Latest Release",
       "hosts.lr": "Lightroom Classic · Virtual Copies",
@@ -97,7 +97,7 @@
       "install.heading": "Three steps to your first grade.",
       "install.sub": "Public beta is free. Start with a test frame.",
       "install.s1.title": "Install Palantír Studio",
-      "install.s1.desc": 'macOS: drag from <code>.dmg</code> into Applications. Windows: unzip and open <code>Palantir-Studio.exe</code>.',
+      "install.s1.desc": 'macOS: drag from <code>.dmg</code> into Applications. Windows: unzip and run <code>Start-PalantirStudio.cmd</code>.',
       "install.s2.title": "Link your host plugin",
       "install.s2.desc": 'Install the Lightroom Classic plugin <span class="nowrap-group">(<code>LRDevelopAgent.lrplugin</code>)</span> or Photoshop UXP plugin in one click, then restart.',
       "install.s3.title": "Select a frame. Speak the tone.",
@@ -133,9 +133,9 @@
       "download.macTitle": "下载 macOS 版",
       "download.winTitle": "下载 Windows 版",
       "download.macFallback": "Apple Silicon · .dmg（29.1 MB）",
-      "download.winFallback": "Windows 10/11 x64 · 含 Palantir-Studio.exe（48.6 MB）",
+      "download.winFallback": "Windows 10/11 x64 · 含 Start-PalantirStudio.cmd（43.4 MB）",
       "download.checksums": "下载 SHA-256 校验文件 ↓",
-      "download.badgeFallback": "v0.1.1-beta · 公开内测",
+      "download.badgeFallback": "v0.1.0 · 公开内测",
       "download.badgeBeta": "公开内测",
       "download.badgeLatest": "最新版本",
       "hosts.lr": "Lightroom Classic · 虚拟副本",
@@ -203,7 +203,7 @@
       "install.heading": "三步，唤醒你的暗房。",
       "install.sub": "公开内测免费开放，建议先用测试照片体验。",
       "install.s1.title": "安装桌面端",
-      "install.s1.desc": 'macOS 打开 <code>.dmg</code> 拖入「应用程序」；Windows 解压后直接运行 <code>Palantir-Studio.exe</code>。',
+      "install.s1.desc": 'macOS 打开 <code>.dmg</code> 拖入「应用程序」；Windows 解压后双击运行 <code>Start-PalantirStudio.cmd</code>。',
       "install.s2.title": "关联修图插件",
       "install.s2.desc": '在设置中一键安装 Lightroom Classic 插件<span class="nowrap-group">（<code>LRDevelopAgent.lrplugin</code>）</span>或 Photoshop UXP 插件，重启宿主即可。',
       "install.s3.title": "开口即出片",
@@ -352,7 +352,7 @@
       if (subMac) subMac.textContent = t("download.macFallback");
       if (btnWin) {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.0-Windows-x64-portable.zip");
       }
       if (subWin) subWin.textContent = t("download.winFallback");
       if (meta) {
@@ -401,7 +401,7 @@
         subWin.textContent = sizeText ? `${win.name} · ${sizeText}` : win.name;
       } else {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.0-Windows-x64-portable.zip");
         subWin.textContent = t("download.winFallback");
       }
     }
